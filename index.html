@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Akmal Firdos — Web Developer | PHP, MySQL & Payment Integration</title>
+<meta name="description" content="Akmal Firdos — Web Developer. Membangun toko online, sistem checkout, dan integrasi pembayaran Duitku & QRIS untuk UMKM.">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#0F2040;--navy2:#1A335E;--blue:#2563EB;--grey:#64748B;--line:#E2E8F0;--bg:#F8FAFC}
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Inter,sans-serif;background:#fff;color:#0F172A;line-height:1.65;font-size:15px}
+a{color:inherit;text-decoration:none}
+.container{max-width:1080px;margin:auto;padding:0 24px}
+/* TOP BAR */
+.topbar{background:var(--navy);color:#fff;font-size:13px}
+.topbar .container{display:flex;justify-content:space-between;padding:9px 24px}
+.topbar a{color:#CBD5E1}
+/* HEADER */
+header{border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.95);backdrop-filter:blur(10px);z-index:99}
+header .container{display:flex;justify-content:space-between;align-items:center;padding:16px 24px}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.5px}
+.logo span{color:var(--blue)}
+nav a{margin-left:24px;font-size:14px;font-weight:600;color:#334155}
+nav a.btn-nav{background:var(--navy);color:#fff;padding:10px 18px;border-radius:100px}
+/* HERO */
+.hero{padding:64px 0 48px}
+.hero-grid{display:grid;grid-template-columns:1.4fr .8fr;gap:40px;align-items:center}
+.eyebrow{font-size:12px;letter-spacing:2px;font-weight:700;color:var(--blue);text-transform:uppercase}
+.hero h1{font-family:'Playfair Display',serif;font-size:52px;line-height:1.08;margin:14px 0 16px;letter-spacing:-1px}
+.hero h1 em{font-style:normal;color:var(--blue)}
+.hero p{color:var(--grey);font-size:17px;max-width:560px}
+.hero-btns{display:flex;gap:12px;margin-top:26px;flex-wrap:wrap}
+.btn{padding:13px 22px;border-radius:100px;font-weight:700;font-size:14px;display:inline-block}
+.btn-dark{background:var(--navy);color:#fff}
+.btn-line{border:1px solid #CBD5E1}
+.hero-meta{display:flex;gap:24px;margin-top:30px;border-top:1px solid var(--line);padding-top:20px}
+.hero-meta b{display:block;font-size:22px}
+.hero-meta span{font-size:12px;color:var(--grey);letter-spacing:.5px}
+.hero-card{background:var(--navy);color:#fff;border-radius:20px;padding:26px}
+.hero-card .label{font-size:11px;letter-spacing:1.5px;color:#94A3B8}
+.hero-card h3{font-size:20px;margin:8px 0 6px}
+.hero-card p{color:#CBD5E1;font-size:13px}
+.hero-card ul{margin:14px 0 0 18px;font-size:13px;color:#E2E8F0}
+.hero-card ul li{margin-bottom:6px}
+/* SECTION */
+section{padding:56px 0;border-top:1px solid var(--line)}
+.sec-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:28px}
+.sec-head h2{font-size:28px;letter-spacing:-.5px}
+.sec-head p{color:var(--grey);font-size:14px;max-width:480px}
+/* SERVICES */
+.services{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.service{border:1px solid var(--line);border-radius:16px;padding:22px}
+.service .icon{width:44px;height:44px;background:#EFF6FF;color:var(--blue);border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:20px;font-weight:800}
+.service h3{font-size:16px;margin:14px 0 6px}
+.service p{font-size:14px;color:var(--grey)}
+/* PROJECTS */
+.project{display:grid;grid-template-columns:1fr 1.2fr;gap:24px;border:1px solid var(--line);border-radius:18px;overflow:hidden;margin-bottom:18px}
+.project-img{background:#0F2040;color:#fff;display:flex;align-items:center;justify-content:center;font-size:52px;padding:36px}
+.project-body{padding:24px 24px 24px 0}
+.project-body .tags{font-size:11px;font-weight:700;color:var(--blue);letter-spacing:1px}
+.project-body h3{font-size:20px;margin:6px 0}
+.project-body p{font-size:14px;color:var(--grey)}
+.project-body ul{margin:12px 0 0 18px;font-size:13px;color:#334155}
+.project-body .links{margin-top:16px}
+.project-body .links a{font-size:13px;font-weight:700;margin-right:16px;color:var(--blue)}
+/* SKILLS + EXP */
+.two-col{display:grid;grid-template-columns:1fr 1fr;gap:32px}
+.skill-row{margin-bottom:14px}
+.skill-row .top{display:flex;justify-content:space-between;font-size:13px;font-weight:600;margin-bottom:6px}
+.bar{height:8px;background:#E2E8F0;border-radius:100px;overflow:hidden}
+.fill{height:100%;background:var(--navy)}
+.timeline{border-left:2px solid var(--line);padding-left:20px}
+.timeline-item{position:relative;padding-bottom:22px}
+.timeline-item:before{content:'';width:12px;height:12px;background:var(--blue);border-radius:50%;position:absolute;left:-27px;top:5px;border:2px solid #fff;box-shadow:0 0 0 2px var(--blue)}
+.timeline-item .date{font-size:12px;color:var(--grey);font-weight:600}
+.timeline-item h4{font-size:15px}
+.timeline-item p{font-size:14px;color:var(--grey)}
+/* QRIS */
+.qris-wrap{display:grid;grid-template-columns:1fr 1fr;gap:24px;align-items:center;background:var(--bg);border:1px solid var(--line);border-radius:20px;padding:28px}
+.qris-wrap img{width:100%;max-width:280px;border-radius:12px;border:1px solid var(--line);background:#fff;padding:8px;justify-self:center}
+.qris-wrap h3{font-size:22px}
+.qris-wrap p{font-size:14px;color:var(--grey);margin:8px 0}
+.qris-wrap .nama{font-weight:800;color:#111}
+.qris-btns{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}
+/* CONTACT */
+.contact{background:var(--navy);color:#fff;border-radius:22px;padding:36px;text-align:center}
+.contact h3{font-size:28px}
+.contact p{color:#CBD5E1;margin:10px auto;max-width:520px;font-size:14px}
+.contact .btn{background:#fff;color:#111;margin-top:16px}
+footer{padding:28px 0;text-align:center;font-size:12px;color:#94A3B8}
+@media(max-width:768px){.hero-grid,.services,.two-col,.qris-wrap,.project{grid-template-columns:1fr}.hero h1{font-size:36px}.project-body{padding:0 20px 20px}.sec-head{flex-direction:column;align-items:start;gap:8px}nav a:not(.btn-nav){display:none}}
+</style>
+</head>
+<body>
+
+<div class="topbar"><div class="container"><span>📍 Tangerang, Indonesia — Tersedia untuk project freelance</span><a href="mailto:akmal@email.com">akmalfirdos.is@gmail.com</a></div></div>
+
+<header><div class="container">
+  <a href="#" class="logo">AKMAL FIRDOS</a>
+  <nav><a href="#layanan">Layanan</a><a href="#project">Project</a><a href="#pengalaman">Pengalaman</a><a href="#qris">QRIS</a><a href="#kontak" class="btn-nav">Hubungi Saya →</a></nav>
+</div></header>
+
+<div class="container">
+  <div class="hero"><div class="hero-grid">
+    <div>
+      <div class="eyebrow">Web Developer — PHP & Payment Integration</div>
+      <h1>Membangun toko online yang <em>mudah dipakai,</em> mudah integrasi</h1>
+      <p>Saya membantu UMKM menjual online tanpa ribet. Dari katalog produk, keranjang, checkout, hingga pembayaran otomatis via Duitku & QRIS — semua dirancang agar pembeli tidak bingung dan penjual tidak pusing.</p>
+      <div class="hero-btns"><a href="#project" class="btn btn-dark">Lihat Project Saya ↓</a><a href="https://wa.me/6281917636012" class="btn btn-line">Konsultasi Gratis</a></div>
+      <div class="hero-meta"><div><b>10+</b><span>PROJECT SELESAI</span></div><div><b>100%</b><span>PAYMENT TER-VERIFIKASI</span></div><div><b>24 Jam</b><span>RESPON CEPAT</span></div></div>
+    </div>
+    <div class="hero-card">
+      <div class="label">FOKUS SAYA</div>
+      <h3>Checkout yang tidak membuat pembeli kabur.</h3>
+      <p>Mayoritas toko gagal bukan karena produknya jelek, tapi karena checkout-nya membingungkan.</p>
+      <ul><li>Metode bayar dikelompokkan: QRIS / VA / E-Wallet</li><li>Biaya admin tampil transparan di awal</li><li>Upload bukti & status pesanan jelas</li></ul>
+    </div>
+  </div></div>
+
+  <section id="layanan">
+    <div class="sec-head"><h2>Apa yang bisa saya bantu</h2><p>Layanan yang paling sering diminta client saya.</p></div>
+    <div class="services">
+      <div class="service"><div class="icon">🛒</div><h3>Toko Online</h3><p>Katalog, filter, keranjang, dan checkout lengkap. Siap jualan dalam 1 minggu.</p></div>
+      <div class="service"><div class="icon">💳</div><h3>Integrasi Payment</h3><p>Duitku, QRIS, Virtual Account BCA / BNI / BRI, E-Wallet DANA / ShopeePay / OVO. Terverifikasi otomatis.</p></div>
+      <div class="service"><div class="icon">⚡</div><h3>Perbaikan & Optimasi</h3><p>Web lama yang lambat / checkout yang membingungkan, saya rapikan UX-nya agar konversi naik.</p></div>
+    </div>
+  </section>
+
+  <section id="project">
+    <div class="sec-head"><h2>Project Pilihan</h2><p>Studi kasus singkat, bukan sekadar screenshot.</p></div>
+
+    <div class="project">
+      <div class="project-img">🛒</div>
+      <div class="project-body">
+        <div class="tags">PHP • MYSQL • DUITKU • 2026 </div>
+        <h3>Toko Jangkrik Jaya — Toko Online + Payment Otomatis</h3>
+        <p>Toko online lengkap untuk UMKM. Pembeli bisa belanja, pilih metode bayar, dan bayar tanpa perlu konfirmasi manual.</p>
+        <ul><li>Dropdown metode bayar 2 level: Kategori → Metode</li><li>Biaya admin Duitku tampil real-time sebelum checkout</li><li>Status pesanan: Menunggu Pembayaran → Terverifikasi</li></ul>
+        <div class="links"><a href="toko.aprilstore.my.id">↗ Lihat Live Demo</a><a href="#">↗ Lihat Kode di GitHub</a></div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-img">🎮</div>
+      <div class="project-body">
+        <div class="tags">HTML • CSS • JAVASCRIPT • INTERACTIVE</div>
+        <h3>Interactive Resume — CV yang Bisa Dimainkan</h3>
+        <p>CV yang dikemas sebagai game side-scrolling ala rleonardi.com. Pengunjung berjalan dari level About → Skills → Experience → Contact.</p>
+        <ul><li>Parallax scrolling & sprite animation</li><li>Score system & kontrol keyboard / scroll</li><li>Bisa jalan di GitHub Pages tanpa backend</li></ul>
+        <div class="links"><a href="#">↗ Lihat Live Demo</a><a href="#">↗ Lihat Kode di GitHub</a></div>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-img">💳</div>
+      <div class="project-body">
+        <div class="tags">UI / UX • CHECKOUT OPTIMIZATION</div>
+        <h3>Dropdown Metode Bayar Berkelompok</h3>
+        <p>Memecahkan masalah checkout yang panjang dan membingungkan. Metode bayar dikelompokkan dulu, baru dipilih.</p>
+        <ul><li>Grup: QRIS / Virtual Account / E-Wallet / Manual / COD</li><li>Grup bisa dibuka-tutup (accordion)</li><li>Total bayar update otomatis saat ganti metode</li></ul>
+        <div class="links"><a href="#">↗ Lihat Live Demo</a><a href="#">↗ Lihat Kode di GitHub</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="pengalaman">
+    <div class="sec-head"><h2>Keahlian & Pengalaman</h2></div>
+    <div class="two-col">
+      <div>
+        <h3 style="font-size:16px;margin-bottom:16px">Tech Stack</h3>
+        <div class="skill-row"><div class="top"><span>PHP</span><span>80%</span></div><div class="bar"><div class="fill" style="width:90%"></div></div></div>
+        <div class="skill-row"><div class="top"><span>MySQL</span><span>65%</span></div><div class="bar"><div class="fill" style="width:85%"></div></div></div>
+        <div class="skill-row"><div class="top"><span>HTML / CSS / JavaScript</span><span>90%</span></div><div class="bar"><div class="fill" style="width:88%"></div></div></div>
+        <div class="skill-row"><div class="top"><span>Duitku Payment Gateway</span><span>70%</span></div><div class="bar"><div class="fill" style="width:80%"></div></div></div>
+        <div class="skill-row"><div class="top"><span>Git & GitHub</span><span>65%</span></div><div class="bar"><div class="fill" style="width:75%"></div></div></div>
+      </div>
+      <div>
+        <h3 style="font-size:16px;margin-bottom:16px">Riwayat</h3>
+        <div class="timeline">
+          <div class="timeline-item"><div class="date">2025 — SEKARANG</div><h4>Freelance Web Developer</h4><p>Membangun toko online & integrasi payment untuk UMKM. Fokus pada checkout yang mudah dan terverifikasi otomatis.</p></div>
+          <div class="timeline-item"><div class="date">2023 — Sekarang</div><h4>Belajar Web Development</h4><p>Mendalami PHP, MySQL, dan UX. Membangun berbagai project latihan hingga project client pertama.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="qris" style="border-top:none;padding-top:0">
+    <div class="qris-wrap">
+      <div>
+        <h3>Pembayaran via QRIS</h3>
+        <p>Untuk pembayaran project, konsultasi, atau support. Satu QRIS berlaku untuk semua aplikasi.</p>
+        <p class="nama">AKMAL FIRDOS - SOFTWARE</p>
+        <p style="font-size:13px;color:#64748B">NMID : ID1026651668398 • A01</p>
+        <p style="font-size:13px;color:#64748B;margin-top:8px">Scan menggunakan DANA, ShopeePay, OVO, GoPay, atau m-Banking. Setelah transfer, kirim bukti ke WhatsApp untuk verifikasi.</p>
+        <div class="qris-btns">
+          <a href="qris.jpg" download="QRIS-Akmal-Firdos.jpg" class="btn btn-dark">⬇ Download QRIS</a>
+          <a href="https://wa.me/6281917636012?text=Halo%20Akmal,%20saya%20sudah%20bayar%20via%20QRIS" class="btn btn-line" target="_blank">Konfirmasi Pembayaran</a>
+        </div>
+      </div>
+      <img src="qris.jpg" alt="QRIS AKMAL FIRDOS - SOFTWARE" onerror="this.style.display='none'">
+    </div>
+  </section>
+
+  <section id="kontak" style="border-top:none;padding-top:0">
+    <div class="contact">
+      <h3>Mari diskusikan project Anda.</h3>
+      <p>Ceritakan toko atau website yang ingin Anda bangun. Saya akan bantu dari perencanaan, desain, hingga bisa menerima pembayaran.</p>
+      <a href="https://wa.me/6287727015007" class="btn">Hubungi via WhatsApp →</a>
+      <p style="margin-top:16px;font-size:12px">Email: akmalfirdos.is@mail.com • GitHub: github.com/akmalfirdos • Tangerang, Indonesia</p>
+    </div>
+  </section>
+</div>
+
+<footer>© 2026 Akmal Firdos. All rights reserved.</footer>
+</body>
+</html>
